@@ -1,0 +1,30 @@
+# Workflow to cleanup old deployments.
+
+name: cleanup-deployments
+
+on:
+  # Manual run from GitHub UI
+  workflow_dispatch:
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    permissions:
+        deployments: write
+
+    steps:
+      - name: 🗑 Delete github-pages deployments
+        # strumwolf/delete-deployment-environment@v3.0.0
+        uses: strumwolf/delete-deployment-environment@035f6d27c8b8951729f4d71b2d3d6a7975139476
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          environment: github-pages
+          onlyRemoveDeployments: true
+
+      - name: 🗑 Delete refresh-data deployments
+        # strumwolf/delete-deployment-environment@v3.0.0
+        uses: strumwolf/delete-deployment-environment@035f6d27c8b8951729f4d71b2d3d6a7975139476
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          environment: refresh-data
+          onlyRemoveDeployments: true
