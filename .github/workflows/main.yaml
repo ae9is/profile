@@ -13,8 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [lts/*]
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
+        node-version: [24]
     env:
       CI: 1
       DO_NOT_TRACK: 1
