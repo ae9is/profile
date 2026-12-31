@@ -59,7 +59,7 @@
     "tailwind-scrollbar-hide": "4.0.0",
     "tailwindcss": "3.4.4",
     "typescript": "6.0.3",
-    "vitest": "5.0.5"
+    "vitest": "4.1.9"
   },
   "overrides": {
     "react-dice-roll": {
